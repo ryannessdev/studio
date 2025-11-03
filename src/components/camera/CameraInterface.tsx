@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, useEffect, useCallback, useMemo } from 'react';
+import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import Image from 'next/image';
-import { Camera, Trash2, GalleryHorizontalEnd, X, Focus, Timer, Volume2 } from 'lucide-react';
+import { Camera, Trash2, GalleryHorizontalEnd, X, Focus, Timer, Volume2, ChevronDown, Sparkles, Sun } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import { PlaceHolderImages, type ImagePlaceholder } from '@/lib/placeholder-images';
@@ -26,6 +26,27 @@ export function CameraInterface() {
   const [isCapturing, setIsCapturing] = useState(false);
   const [countdown, setCountdown] = useState<number | null>(null);
   const [showHint, setShowHint] = useState(true);
+  
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [hasCameraPermission, setHasCameraPermission] = useState(false);
+
+  useEffect(() => {
+    const getCameraPermission = async () => {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+        setHasCameraPermission(true);
+
+        if (videoRef.current) {
+          videoRef.current.srcObject = stream;
+        }
+      } catch (error) {
+        console.error('Error accessing camera:', error);
+        setHasCameraPermission(false);
+      }
+    };
+
+    getCameraPermission();
+  }, []);
 
   const triggerShutter = useCallback(() => {
     setIsCapturing(true);
@@ -113,10 +134,10 @@ export function CameraInterface() {
         </div>
         <ScrollArea className="flex-grow">
           {gallery.length > 0 ? (
-            <div className="grid grid-cols-3 gap-1 pr-4">
+            <div className="grid grid-cols-5 gap-1 pr-4">
               {gallery.map((photo) => (
                 <div key={photo.id} className="relative aspect-square">
-                  <Image src={photo.imageUrl} alt={photo.description} data-ai-hint={photo.imageHint} fill className="rounded-sm object-cover" sizes="(max-width: 420px) 33vw, 120px" />
+                  <Image src={photo.imageUrl} alt={photo.description} data-ai-hint={photo.imageHint} fill className="rounded-sm object-cover" sizes="(max-width: 800px) 20vw, 150px" />
                 </div>
               ))}
             </div>
@@ -132,16 +153,20 @@ export function CameraInterface() {
 
   return (
     <div className="relative h-full w-full select-none overflow-hidden bg-black">
-      <Image 
-        key={viewfinderPhoto.id}
-        src={viewfinderPhoto.imageUrl} 
-        alt={viewfinderPhoto.description} 
-        data-ai-hint={viewfinderPhoto.imageHint}
-        fill 
-        className="object-cover animate-in fade-in duration-500"
-        priority
-        sizes="420px"
-      />
+      {hasCameraPermission ? (
+         <video ref={videoRef} className="w-full h-full object-cover" autoPlay muted playsInline />
+      ) : (
+        <Image 
+          key={viewfinderPhoto.id}
+          src={viewfinderPhoto.imageUrl} 
+          alt={viewfinderPhoto.description} 
+          data-ai-hint={viewfinderPhoto.imageHint}
+          fill 
+          className="object-cover animate-in fade-in duration-500"
+          priority
+          sizes="800px"
+        />
+      )}
 
       <FocusIndicator isFocusing={isFocusToggled} />
       
@@ -161,68 +186,37 @@ export function CameraInterface() {
         </div>
       )}
 
-      {showHint && !isFocusToggled && (
-        <div className="absolute left-1/2 top-1/3 -translate-x-1/2 -translate-y-1/2 z-30 animate-in fade-in-0 slide-in-from-top-4 duration-500">
-          <div className="flex items-center gap-2 rounded-lg bg-black/60 px-3 py-2 text-xs text-white shadow-lg">
-            <Volume2 className="h-4 w-4 shrink-0" />
-            <div>
-              <p>Use Volume Up to shoot</p>
-              <p>Use Volume Down to focus</p>
-            </div>
+      <div className="absolute inset-0 z-20 flex flex-col justify-between p-2 sm:p-4 bg-gradient-to-t from-black/50 via-transparent to-transparent">
+        <div className="flex h-12 justify-end items-center text-white">
+          <div className="text-xs font-mono bg-black/30 px-2 py-1 rounded-md">
+            {new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
           </div>
         </div>
-      )}
 
-      <div className="absolute inset-0 z-20 flex flex-col justify-between p-4 bg-gradient-to-t from-black/50 via-transparent to-black/20">
-        <div className="flex h-12 justify-end">
-          {lastTaken && (
-            <Button variant="ghost" size="icon" className="text-primary-foreground hover:bg-white/20 hover:text-white backdrop-blur-sm rounded-full" onClick={handleDeleteLast} aria-label="Delete last photo">
-              <Trash2 className="h-5 w-5" />
-            </Button>
-          )}
-        </div>
-
-        <div className="flex items-end justify-between">
-          <button onClick={() => setCurrentView('gallery')} className="h-20 w-16 rounded-md overflow-hidden border-2 bg-primary/50 border-primary-foreground/50 hover:border-primary-foreground transition-all backdrop-blur-sm" aria-label="Open gallery">
-            {lastTaken ? (
-              <Image src={lastTaken.imageUrl} alt="Last taken photo" fill className="object-cover" sizes="64px" />
-            ) : (
-              <div className="flex h-full w-full items-center justify-center">
-                <GalleryHorizontalEnd className="h-6 w-6 text-primary-foreground/50" />
-              </div>
-            )}
-          </button>
+        <div className="flex items-center justify-between text-white">
+          <Button variant="ghost" size="icon" onClick={() => setCurrentView('gallery')} aria-label="Open gallery">
+            <GalleryHorizontalEnd className="h-6 w-6" />
+          </Button>
           
-          <Button 
-            size="icon"
-            className="h-20 w-20 rounded-full bg-primary-foreground hover:bg-white/90 text-primary shadow-2xl ring-4 ring-black/30"
-            onClick={handleCapture}
-            disabled={isCapturing || countdown !== null}
-            aria-label="Capture photo"
-          >
-            <Camera className="h-8 w-8" />
+          <Button variant="ghost" className="text-lg font-bold tracking-widest" onClick={handleCapture}>
+            PHOTO <ChevronDown className="h-5 w-5 ml-1" />
           </Button>
 
-          <div className="flex flex-col gap-2 items-center">
+          <div className="flex items-center gap-2">
             <Button 
               variant="ghost" 
               size="icon" 
-              className="text-primary-foreground hover:bg-white/20 hover:text-white data-[active=true]:bg-accent/30 data-[active=true]:text-white backdrop-blur-sm rounded-full"
-              data-active={isFocusToggled}
               onClick={() => setIsFocusToggled(p => !p)}
-              aria-label="Toggle focus"
+              aria-label="Toggle focus mode"
             >
-              <Focus className="h-5 w-5" />
+              <Sparkles className="h-6 w-6" />
             </Button>
             <Button 
               variant="ghost" 
               size="icon" 
-              className="text-primary-foreground hover:bg-white/20 hover:text-white data-[active=true]:bg-accent/30 data-[active=true]:text-white backdrop-blur-sm rounded-full"
-              data-active={isTimerEnabled}
-              onClick={() => setIsTimerEnabled(p => !p)}
-              aria-label="Toggle timer"
+              aria-label="Adjust settings"
             >
-              <Timer className="h-5 w-5" />
+              <Sun className="h-6 w-6" />
             </Button>
           </div>
         </div>
