@@ -66,7 +66,7 @@ export function CameraInterface() {
 
     setTimeout(() => {
       setIsCapturing(false);
-    }, 400);
+    }, 500); // Increased to match new animation duration
   }, [allPossiblePhotos, gallery, viewfinderPhoto.id]);
 
   useEffect(() => {
@@ -171,12 +171,12 @@ export function CameraInterface() {
       <FocusIndicator isFocusing={isFocusToggled} />
       
       {isCapturing && (
-        <div className="absolute inset-0 z-40">
-          <div className="absolute inset-0 bg-background animate-shutter-flash" />
-          <div className="absolute inset-0 animate-shutter-close">
-            <div className="absolute top-0 left-0 right-0 h-1/2 bg-primary origin-bottom animate-shutter-top" />
-            <div className="absolute bottom-0 left-0 right-0 h-1/2 bg-primary origin-top animate-shutter-bottom" />
-          </div>
+        <div className="absolute inset-0 z-40 flex items-center justify-center overflow-hidden">
+          <div className="absolute bg-background animate-shutter-iris" style={{
+            width: '200%',
+            paddingBottom: '200%',
+            borderRadius: '50%',
+          }}/>
         </div>
       )}
 
