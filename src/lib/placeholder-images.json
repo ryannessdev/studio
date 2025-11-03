@@ -1,3 +1,70 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "viewfinder",
+      "description": "A city street from a high angle, looking down.",
+      "imageUrl": "https://images.unsplash.com/photo-1634123431577-d448e438edb4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjaXR5JTIwc3RyZWV0fGVufDB8fHx8MTc2MjA5NDg4N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "city street"
+    },
+    {
+      "id": "gallery-1",
+      "description": "A misty forest path.",
+      "imageUrl": "https://images.unsplash.com/photo-1524959725226-f4deb958e979?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtaXN0eSUyMGZvcmVzdHxlbnwwfHx8fDE3NjIwNTM1NzZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "misty forest"
+    },
+    {
+      "id": "gallery-2",
+      "description": "Close up of a cat's face.",
+      "imageUrl": "https://images.unsplash.com/photo-1585153690211-65f2d3dba1b4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjYXQlMjBmYWNlfGVufDB8fHx8MTc2MjA4NTc4Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cat face"
+    },
+    {
+      "id": "gallery-3",
+      "description": "An old library with many books.",
+      "imageUrl": "https://images.unsplash.com/photo-1568667256531-7d5ac92eaa7a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxsaWJyYXJ5JTIwYm9va3N8ZW58MHx8fHwxNzYyMDY3NTUzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "library books"
+    },
+    {
+      "id": "gallery-4",
+      "description": "A person walking alone on a beach.",
+      "imageUrl": "https://images.unsplash.com/photo-1659436416025-6f2f189788e0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxwZXJzb24lMjBiZWFjaHxlbnwwfHx8fDE3NjIwNDA5NDh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person beach"
+    },
+    {
+      "id": "gallery-5",
+      "description": "Architectural details of a modern building.",
+      "imageUrl": "https://images.unsplash.com/photo-1519662978799-2f05096d3636?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBhcmNoaXRlY3R1cmV8ZW58MHx8fHwxNzYyMDY5OTI2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "modern architecture"
+    },
+    {
+      "id": "gallery-6",
+      "description": "A classic car parked on a city street.",
+      "imageUrl": "https://images.unsplash.com/photo-1591293835940-934a7c4f2d9b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjbGFzc2ljJTIwY2FyfGVufDB8fHx8MTc2MjA2NzY2OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "classic car"
+    },
+    {
+      "id": "gallery-7",
+      "description": "A calm lake reflecting the mountains.",
+      "imageUrl": "https://images.unsplash.com/photo-1634145124254-f62127c0f5bb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8bGFrZSUyMHJlZmxlY3Rpb258ZW58MHx8fHwxNzYyMTQwMTQyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "lake reflection"
+    },
+    {
+      "id": "gallery-8",
+      "description": "A steaming cup of coffee on a wooden table.",
+      "imageUrl": "https://images.unsplash.com/photo-1595434091143-b375ced5fe5c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjb2ZmZWUlMjBjdXB8ZW58MHx8fHwxNzYyMDc3ODcwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "coffee cup"
+    },
+    {
+      "id": "gallery-9",
+      "description": "A musician playing a guitar in a dimly lit room.",
+      "imageUrl": "https://images.unsplash.com/photo-1583784161563-a0183c5412ca?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxndWl0YXIlMjBwbGF5ZXJ8ZW58MHx8fHwxNzYyMDQyNjA3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "guitar player"
+    },
+    {
+      "id": "gallery-10",
+      "description": "A child playing with a toy boat in a puddle.",
+      "imageUrl": "https://images.unsplash.com/photo-1632562383722-b35693dcf0ea?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjaGlsZCUyMHB1ZGRsZXxlbnwwfHx8fDE3NjIxNDAxNDJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "child puddle"
+    }
+  ]
 }
