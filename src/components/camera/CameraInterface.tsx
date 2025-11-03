@@ -29,6 +29,14 @@ export function CameraInterface() {
   
   const videoRef = useRef<HTMLVideoElement>(null);
   const [hasCameraPermission, setHasCameraPermission] = useState(false);
+  const [currentTime, setCurrentTime] = useState('');
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentTime(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
+    }, 1000);
+    return () => clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     const getCameraPermission = async () => {
@@ -189,7 +197,7 @@ export function CameraInterface() {
       <div className="absolute inset-0 z-20 flex flex-col justify-between p-2 sm:p-4 bg-gradient-to-t from-black/50 via-transparent to-transparent">
         <div className="flex h-12 justify-end items-center text-white">
           <div className="text-xs font-mono bg-black/30 px-2 py-1 rounded-md">
-            {new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+            {currentTime}
           </div>
         </div>
 
