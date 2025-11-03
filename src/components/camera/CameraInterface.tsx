@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { PlaceHolderImages, type ImagePlaceholder } from '@/lib/placeholder-images';
 import { cn } from '@/lib/utils';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { FocusIndicator } from './FocusIndicator';
 
 type View = 'camera' | 'gallery';
 
@@ -141,8 +142,18 @@ export function CameraInterface() {
         priority
         sizes="420px"
       />
+
+      <FocusIndicator isFocusing={isFocusToggled} />
       
-      {isCapturing && <div className="absolute inset-0 z-40 bg-background animate-shutter-flash" />}
+      {isCapturing && (
+        <div className="absolute inset-0 z-40">
+          <div className="absolute inset-0 bg-background animate-shutter-flash" />
+          <div className="absolute inset-0 animate-shutter-close">
+            <div className="absolute top-0 left-0 right-0 h-1/2 bg-primary origin-bottom animate-shutter-top" />
+            <div className="absolute bottom-0 left-0 right-0 h-1/2 bg-primary origin-top animate-shutter-bottom" />
+          </div>
+        </div>
+      )}
 
       {countdown !== null && countdown > 0 && (
         <div className="absolute inset-0 z-50 flex items-center justify-center bg-black/50">
@@ -150,7 +161,7 @@ export function CameraInterface() {
         </div>
       )}
 
-      {showHint && (
+      {showHint && !isFocusToggled && (
         <div className="absolute left-1/2 top-1/3 -translate-x-1/2 -translate-y-1/2 z-30 animate-in fade-in-0 slide-in-from-top-4 duration-500">
           <div className="flex items-center gap-2 rounded-lg bg-black/60 px-3 py-2 text-xs text-white shadow-lg">
             <Volume2 className="h-4 w-4 shrink-0" />
